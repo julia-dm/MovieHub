@@ -1,16 +1,19 @@
 import { getPopularMovies,getTopRatedMovies,getUpcomingMovies } from './api/tmdb';
 import MovieRow from './components/MovieRow/MovieRow.jsx'
-import styles from './App.module.css';
+import Header from './components/Header/Header'
 function App() {
  
   return (
-    <section>
+ 
      <div>
+<Header/>
+<main>
      <MovieRow title="Popular" fetchMovies={getPopularMovies} />
      <MovieRow title="Top Rated" fetchMovies={getTopRatedMovies} />
      <MovieRow title="Upcomig Soon" fetchMovies={getUpcomingMovies} />
-     </div>
-  </section>
+   
+  </main>
+  </div>
   )
 }
 
