@@ -1,0 +1,10 @@
+.list {
+    display: flex;
+    gap: 16px;
+    padding: 24px;
+    overflow-x: auto; 
+  }
+  .message {
+    padding: 24px;
+    color: #9ca3af;
+  }

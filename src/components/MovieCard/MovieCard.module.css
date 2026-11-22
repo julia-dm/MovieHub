@@ -1,0 +1,42 @@
+.card {
+    width: 160px;
+    flex-shrink: 0; 
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+  
+  .card:hover {
+    transform: scale(1.05);
+  }
+  
+  .poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3; 
+    object-fit: cover;
+    border-radius: var(--radius, 8px);
+    background: #222; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+  
+  .title {
+    margin: 8px 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text, #fff);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; 
+  }
+  
+  .rating {
+    margin: 0;
+    font-size: 12px;
+    color: #facc15;
+  }
+  
+  .year {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #9ca3af;
+  }
