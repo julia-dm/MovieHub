@@ -1,15 +1,26 @@
 import styles from './Header.module.css'
+import { Link } from 'react-router'
 export default function Header(){
 return <>
 <header className={styles.header}>
-    <span className={styles.logo}>MovieHub</span>
+    <Link to="/" className={styles.logo}>MovieHub</Link>
     <nav>
         <ul className={styles.navList}>
-            <li className={styles.navItem}><a 
-             className={styles.navLink}href="">Discover</a></li>
-            <li className={styles.navItem}><a  className={styles.navLink}
-             href="">Ganres</a></li>
-            <li className={styles.navItem}><a  className={styles.navLink}href="">Collections</a></li>
+            <li className={styles.navItem}>
+                
+                <Link to="/discover" className={styles.navLink}>  Discover  </Link>
+                
+                </li>
+                <li className={styles.navItem}>
+                
+                <Link to="/ganres" className={styles.navLink}>  Ganres  </Link>
+                
+                </li>
+                <li className={styles.navItem}>
+                
+                <Link to="/collections" className={styles.navLink}>  Collection  </Link>
+                
+                </li>
         </ul>
     </nav>
 </header>
