@@ -23,13 +23,16 @@ export async function getPopularMovies() {
     return request('upcoming');
   }
 
+  export async function getMovieDetails(id) {
+    const res = await fetch(
+      `${BASE_URL}/movie/${id}?language=en-US&append_to_response=videos,credits`,
+      {
+        headers: { Authorization: `Bearer ${TOKEN}` },
+      }
+    );
+    if (!res.ok) {
+      throw new Error("Couldn't load any movie details");
+    }
 
-  export async function getMovieDetails(id){
-    const res= await fetch(`${BASE_URL}/movie/${id}?language=en-US&append_to_response=videos,credits`,{
-    headers: { Authorization: `Bearer ${TOKEN}` },
-  });
-if(!res.ok){
-    throw new Error("Couldn't load any movie details");
-}
-return res.json();
+    return res.json();
   }
