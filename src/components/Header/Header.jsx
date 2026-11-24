@@ -1,5 +1,6 @@
 import styles from './Header.module.css'
 import { Link } from 'react-router'
+import SearchBar from '../SearchBar/SearchBar'
 export default function Header(){
 return <>
 <header className={styles.header}>
@@ -23,6 +24,7 @@ return <>
                 </li>
         </ul>
     </nav>
+    < SearchBar />
 </header>
 
 </>

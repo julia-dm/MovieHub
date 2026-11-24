@@ -36,3 +36,15 @@ export async function getPopularMovies() {
 
     return res.json();
   }
+
+  export async function searchMovie(query){
+    const res = await fetch(
+      `${BASE_URL}/search/movie?query=${encodeURIComponent(query)}&language=en-US`,
+      { headers: { Authorization: `Bearer ${TOKEN}` } }
+    );
+  if(!res.ok){
+      throw new Error("Couldn't load any movie");
+  }
+  const data = await res.json();
+  return data.results;
+  }

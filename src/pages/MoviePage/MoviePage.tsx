@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
-import { IMAGE_URL, getMovieDetails } from '../api/tmdb.js';
-import styles from './MoviePage/MoviePage.module.css';
+import { IMAGE_URL, getMovieDetails } from '../../api/tmdb.js';
+import styles from './MoviePage.module.css';
 
 const BACKDROP_URL = 'https://image.tmdb.org/t/p/w1280';
 
