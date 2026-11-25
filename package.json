@@ -1,0 +1,24 @@
+{
+  "name": "moviehub",
+  "version": "1.0.0",
+  "description": "This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.",
+  "main": "index.js",
+ "scripts": {
+  "dev": "concurrently -n server,client -c blue,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\""
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/julia-dm/MovieHub.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/julia-dm/MovieHub/issues"
+  },
+  "homepage": "https://github.com/julia-dm/MovieHub#readme",
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
