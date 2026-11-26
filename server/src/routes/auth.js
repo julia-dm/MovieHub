@@ -1,8 +1,9 @@
-import {Router}  from 'express';
+import {request, Router}  from 'express';
 import bcrypt from 'bcryptjs';
 import {prisma} from '../db.js';
 
 import jwt from 'jsonwebtoken';
+import { requireAuth } from '../middleware/requireAuth.js';
 
 
 const router = Router();
@@ -80,5 +81,23 @@ catch (err) {
   }
 })
 
+// GET /api/auth/me - get the logged in user
+// requireAuth runs first and checks the token
+router.get('/me',requireAuth,async(req,res,next)=>{
+    try{
+        //find the user by id from token 
+        const user=await prisma.user.findUnique({
+            where:{id:req.userId},
 
+        });
+         // user was deleted or not found
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    // send user data without password
+    res.json({ user: { id: user.id, name: user.name, email: user.email } });
+  } catch (err) {
+    next(err);
+  }
+});
 export default router
